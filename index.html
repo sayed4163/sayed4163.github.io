@@ -108,8 +108,8 @@ body{background-color:#f4f6f9;display:flex;justify-content:center;align-items:ce
 .details-header .customer-name{font-size:22px;font-weight:800;color:var(--text-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;letter-spacing:.2px;}
 .details-header .customer-khata{font-size:12px;font-weight:600;color:var(--text-light);white-space:nowrap;}
 .details-header .customer-village{font-size:15px;font-weight:600;color:var(--blue);white-space:nowrap;}
-.details-header .mobile-line{font-size:12px;font-weight:500;color:var(--text-light);display:flex;align-items:center;gap:5px;margin-top:1px;font-family:'Hind Siliguri',sans-serif;letter-spacing:.3px;}
-.details-header .mobile-line i{font-size:10px;color:var(--green);}
+.details-header .mobile-line{font-size:13px;font-weight:700;color:#000;display:flex;align-items:center;gap:5px;margin-top:1px;font-family:'Hind Siliguri',sans-serif;letter-spacing:.3px;}
+.details-header .mobile-line i{font-size:10px;color:#000;}
 .menu-container{position:relative;flex-shrink:0;}
 .menu-btn{background:none;border:none;font-size:20px;color:var(--text-dark);cursor:pointer;padding:5px;display:flex;align-items:center;justify-content:center;}
 .dropdown-menu{position:absolute;top:100%;right:0;background:var(--white);border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,0.15);display:none;z-index:600;min-width:140px;padding:6px 0;margin-top:5px;border:1px solid #eee;}
@@ -127,11 +127,9 @@ body{background-color:#f4f6f9;display:flex;justify-content:center;align-items:ce
 .balance-badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;color:var(--white);background-color:var(--red);display:inline-block;white-space:nowrap;}
 .balance-badge.green{background-color:var(--green);}
 .relative-time-text{font-family:'Tiro Bangla',serif !important;font-size:13px !important;font-weight:600 !important;color:#3a4a5c !important;letter-spacing:0.3px !important;}
-
 .details-top-info .action-buttons{display:flex;gap:8px;flex-shrink:0;align-items:flex-start;}
 .action-col{display:flex;flex-direction:column;align-items:center;gap:4px;}
 .action-col > button{background:#f8f9fa;border:1px solid #eee;border-radius:20px;padding:6px 12px;font-size:13px;color:var(--text-dark);display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-family:'Hind Siliguri',sans-serif;min-height:32px;white-space:nowrap;}
-
 .transaction-inputs{display:flex;gap:10px;margin-bottom:10px;}
 .transaction-inputs .input-box{flex:1;border:1px solid #ccc;border-radius:12px;padding:12px 15px;display:flex;align-items:center;gap:10px;background:var(--white);transition:all .3s ease;position:relative;}
 .transaction-inputs .input-box.highlight{border-color:var(--green);box-shadow:0 0 0 3px rgba(39,174,96,0.12);}
@@ -224,8 +222,8 @@ body{background-color:#f4f6f9;display:flex;justify-content:center;align-items:ce
 .report-header .customer-name{font-size:22px;font-weight:900;color:var(--text-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;letter-spacing:.3px;}
 .report-header .customer-khata{font-size:12px;font-weight:600;color:var(--text-light);white-space:nowrap;}
 .report-header .customer-village{font-size:15px;font-weight:600;color:var(--blue);white-space:nowrap;}
-.report-header .mobile-line{font-size:12px;font-weight:500;color:var(--text-light);display:flex;align-items:center;gap:5px;font-family:'Hind Siliguri',sans-serif;letter-spacing:.3px;}
-.report-header .mobile-line i{font-size:10px;color:var(--green);}
+.report-header .mobile-line{font-size:13px;font-weight:700;color:#000;display:flex;align-items:center;gap:5px;font-family:'Hind Siliguri',sans-serif;letter-spacing:.3px;}
+.report-header .mobile-line i{font-size:10px;color:#000;}
 .report-header .balance{font-size:15px;font-weight:800;margin-top:3px;letter-spacing:.3px;}
 .report-header .download-btn{background:none;border:none;font-size:20px;color:var(--text-dark);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0;}
 .report-header .download-btn span{font-size:10px;font-weight:500;}
@@ -634,6 +632,10 @@ body.keyboard-open .backup-fab {
 <div class="input-box" id="cashBox"><i class="fas fa-arrow-down" style="color:var(--green);transform:rotate(-45deg);"></i><input type="number" id="detailPay" placeholder="নগদ" oninput="checkInputs()"></div>
 </div>
 <div class="small-date" id="smallDate"><i class="fas fa-calendar-check"></i><span id="smallDateText"></span></div>
+<!-- NT Paid Edit Inputs Wrapper (একাধিক এন্ট্রির জন্য) -->
+<div id="editNtPaidContainer" style="display: none; margin-bottom: 15px;">
+    <div id="dynamicNtInputs" style="display: flex; flex-direction: column; gap: 10px;"></div>
+</div>
 <div class="description-box"><i class="fas fa-pen"></i><input type="text" id="detailDesc" placeholder="বিবরণ" enterkeyhint="done" onkeydown="if(event.key==='Enter'){event.preventDefault();submitTransaction();}"></div>
 <div class="bottom-actions">
 <div class="date-btn" onclick="openDatePicker()"><i class="fas fa-calendar-alt"></i><span id="displayDate">৩০ সেপ্টেম্বর</span></div>
@@ -1461,7 +1463,6 @@ async function runBackupNow(silent){
         if(!silent) alert(`⚠️ ${toBnDigits(d)}টি সফল, ${toBnDigits(f)}টি ব্যর্থ।\n\nকারণ: ${_lastErr}`);
     }
 }
-
 function showBackupSuccess(){const f=document.getElementById('backupFab');f.classList.add('success');setTimeout(()=>f.classList.remove('success'),2000);}
 function toBnDigits(n){const b=['০','১','২','৩','৪','৫','৬','৭','৮','৯'];return n.toString().replace(/\d/g,d=>b[d]);}
 function setLoginLoading(l){const b=document.getElementById('loginBtn');if(!b)return;if(l){b.classList.add('loading');b.disabled=true;}else{b.classList.remove('loading');b.disabled=false;}}
@@ -1823,7 +1824,13 @@ function openEditVillagePicker(){const l=document.getElementById('editVillagePic
 function closeEditVillagePicker(){document.getElementById('editVillagePickerModal').classList.remove('active');}
 document.getElementById('addModal').addEventListener('click',function(e){if(e.target===this)closeAddModal();});
 document.getElementById('villagePickerModal').addEventListener('click',function(e){if(e.target===this)closeVillagePicker();});
-function openDetails(id){editingTxId=null;editFromReport=false;const btn=document.getElementById('confirmBtn');btn.innerText='নিশ্চিত';btn.style.backgroundColor='';const c=customers.find(x=>x.id===id);if(!c)return;selectedCustomerId=id;let th=`<div class="title-top"><span class="customer-name">${c.name}</span>`;if(c.khataNo)th+=` <span class="customer-khata">[${c.khataNo}]</span>`;if(c.village)th+=` <span class="customer-village">(${c.village})</span>`;th+=`</div>`;if(c.phone)th+=`<div class="mobile-line"><i class="fas fa-phone"></i>${c.phone}</div>`;document.getElementById('detailTitle').innerHTML=th;document.getElementById('detailBalance').innerText=formatNumber(c.amount);const lb=document.getElementById('balanceLabel');if(c.type==='receive'){document.getElementById('detailBalance').style.color='var(--red)';lb.innerText='পাবো';lb.className='balance-badge';}else{document.getElementById('detailBalance').style.color='var(--green)';lb.innerText='দেবো';lb.className='balance-badge green';}const ctx=transactions.filter(t=>t.customerId===id);let tt='এখনো লেনদেন হয়নি';if(ctx.length>0){ctx.sort((a,b)=>new Date(b.date)-new Date(a.date));tt=getRelativeTime(ctx[0].date);}else{tt='আজ';}const te=document.getElementById('detailTime');te.innerText=tt;te.classList.add('relative-time-text');
+function openDetails(id){editingTxId=null;editFromReport=false;const btn=document.getElementById('confirmBtn');btn.innerText='নিশ্চিত';btn.style.backgroundColor='';const c=customers.find(x=>x.id===id);if(!c)return;selectedCustomerId=id;let th=`<div class="title-top"><span class="customer-name">${c.name}</span>`;if(c.khataNo)th+=` <span class="customer-khata">[${c.khataNo}]</span>`;if(c.village)th+=` <span class="customer-village">(${c.village})</span>`;th+=`</div>`;
+let formattedPhone = c.phone;
+if (c.phone && c.phone.length === 11) {
+    formattedPhone = `${c.phone.slice(0, 3)} ${c.phone.slice(3, 5)} ${c.phone.slice(5, 7)} ${c.phone.slice(7, 9)} ${c.phone.slice(9)}`;
+}
+if(c.phone)th+=`<div class="mobile-line"><i class="fas fa-phone" style="color:#000;"></i>${formattedPhone}</div>`;
+document.getElementById('detailTitle').innerHTML=th;document.getElementById('detailBalance').innerText=formatNumber(c.amount);const lb=document.getElementById('balanceLabel');if(c.type==='receive'){document.getElementById('detailBalance').style.color='var(--red)';lb.innerText='পাবো';lb.className='balance-badge';}else{document.getElementById('detailBalance').style.color='var(--green)';lb.innerText='দেবো';lb.className='balance-badge green';}const ctx=transactions.filter(t=>t.customerId===id);let tt='এখনো লেনদেন হয়নি';if(ctx.length>0){ctx.sort((a,b)=>new Date(b.date)-new Date(a.date));tt=getRelativeTime(ctx[0].date);}else{tt='আজ';}const te=document.getElementById('detailTime');te.innerText=tt;te.classList.add('relative-time-text');
 ntPaidActive=false;selectedTxForNtPaid=null;_pickTxForNtPaid=false;
 const _ntChip=document.getElementById('ntPaidChip');
 const _ntSw=document.getElementById('ntPaidSwitch');
@@ -1831,7 +1838,11 @@ if(_ntChip)_ntChip.classList.remove('on');
 if(_ntSw)_ntSw.classList.remove('on');
 clearSmallDate();
 unlockGivenField();
-document.getElementById('detailReceive').value='';document.getElementById('detailPay').value='';document.getElementById('detailDesc').value='';const n=new Date();tempDay=n.getDate();tempMonth=n.getMonth();tempYear=n.getFullYear();finalSelectedDate=new Date(tempYear,tempMonth,tempDay,n.getHours(),n.getMinutes(),n.getSeconds());updateMainDateText();document.getElementById('detailsScreen').classList.add('active');checkInputs();syncNetBadgeVisibility();}
+document.getElementById('detailReceive').value='';document.getElementById('detailPay').value='';document.getElementById('detailDesc').value='';const n=new Date();tempDay=n.getDate();tempMonth=n.getMonth();tempYear=n.getFullYear();finalSelectedDate=new Date(tempYear,tempMonth,tempDay,n.getHours(),n.getMinutes(),n.getSeconds());updateMainDateText();document.getElementById('detailsScreen').classList.add('active');checkInputs();syncNetBadgeVisibility();
+// Hide NT Paid Edit Inputs
+const _ntWrap = document.getElementById('editNtPaidContainer');
+if(_ntWrap) _ntWrap.style.display = 'none';
+}
 
 function updateNtPaidUI(c){
     const chip=document.getElementById('ntPaidChip');
@@ -1997,6 +2008,9 @@ function closeDetails(){
     _pickTxForNtPaid=false;
     clearSmallDate();
     unlockGivenField();
+    // Hide NT Paid Edit Inputs
+    const _ntWrap = document.getElementById('editNtPaidContainer');
+    if(_ntWrap) _ntWrap.style.display = 'none';
     const b=document.getElementById('confirmBtn');
     b.innerText='নিশ্চিত';
     b.style.backgroundColor='';
@@ -2070,11 +2084,9 @@ if(ntPaidActive && selectedTxForNtPaid){
             document.getElementById('detailsScreen').classList.remove('active');
             openReportScreen(selectedCustomerId);
             
-            // --- নতুন যোগ করা লজিক শুরু ---
-            // কাস্টমারের আগের মোট বাকী (এখন c.amount এ নতুন বাকী আছে, তাই আগের বাকী বের করতে হবে)
             const prevDueAmount = Math.abs(c.amount + pv); 
-            const paidAmount = pv; // এইবারের নতুন নগদ জমা
-            const currDueAmount = Math.abs(c.amount); // বর্তমান বাকী
+            const paidAmount = pv; 
+            const currDueAmount = Math.abs(c.amount); 
 
             window.txData = {
                 given: prevDueAmount, 
@@ -2085,7 +2097,6 @@ if(ntPaidActive && selectedTxForNtPaid){
                 desc: d
             };
             window.txMode = 'ntPaid'; 
-            // --- নতুন যোগ করা লজিক শেষ ---
             
             setTimeout(()=>showMsgModal(txIdForMsg), 350);
         }
@@ -2098,16 +2109,66 @@ const c=customers.find(x=>x.id===selectedCustomerId);if(!c)return;const pa=c.amo
 
 if(editingTxId){
     const ti=transactions.findIndex(t=>t.id==editingTxId);
+    let finalPaid = pv; // ডিফল্টভাবে নরমাল নগদ ধরা হলো
+
     if(ti>-1){
         const oldTx=transactions[ti];
-        reconcileNtPaid(oldTx, pv);
-        const ut={...oldTx, given:rv, paid:pv, desc:d, date:td.toISOString()};
+        let newNtEntries = [];
+        let newNtPaidTotal = 0;
+        
+        // ডাইনামিক ইনপুট থেকে ডাটা রিড করুন
+        const amountInputs = document.querySelectorAll('.edit-nt-amount');
+        const dateInputs = document.querySelectorAll('.edit-nt-date');
+        const descInputs = document.querySelectorAll('.edit-nt-desc');
+        
+        if (amountInputs.length > 0) {
+            amountInputs.forEach((input, idx) => {
+                const amt = parseFloat(input.value) || 0;
+                if (amt > 0) {
+                    const dVal = dateInputs[idx].value;
+                    let entryDate = oldTx.ntEntries[idx] ? oldTx.ntEntries[idx].date : new Date().toISOString();
+                    if (dVal) {
+                        const now = new Date();
+                        const selectedDate = new Date(dVal);
+                        selectedDate.setHours(now.getHours(), now.getMinutes(), now.getSeconds());
+                        entryDate = selectedDate.toISOString();
+                    }
+                    
+                    // এডিট পেজের নতুন ইনপুট থেকে বিবরণ নেওয়া হচ্ছে
+                    const descInput = descInputs[idx];
+                    let finalDesc = descInput ? descInput.value : (oldTx.ntEntries[idx] ? (oldTx.ntEntries[idx].desc || '') : d);
+
+                    newNtEntries.push({
+                        amount: amt,
+                        date: entryDate,
+                        desc: finalDesc
+                    });
+                    newNtPaidTotal += amt;
+                }
+            });
+        }
+
+        oldTx.ntEntries = newNtEntries;
+        oldTx.ntPaid = newNtPaidTotal;
+        oldTx.ntCompleted = newNtPaidTotal > 0;
+
+        // মোট নগদ = সাধারণ নগদ + নতুন NT Paid
+        finalPaid = pv + newNtPaidTotal;
+        
+        const ut = {
+            ...oldTx, 
+            given: rv, 
+            paid: finalPaid, 
+            desc: d, 
+            date: td.toISOString()
+        };
         fsSetTransaction(ut);
         transactions[ti] = ut;
     }
+    
     let nb=0;
     transactions.filter(t=>t.customerId===c.id).forEach(t=>{
-        if(t.id==editingTxId){nb+=rv;nb-=pv;}
+        if(t.id==editingTxId){nb+=rv;nb-=finalPaid;}
         else{nb+=(parseFloat(t.given)||0);nb-=(parseFloat(t.paid)||0);}
     });
     c.amount=Math.abs(nb);
@@ -2278,7 +2339,11 @@ let th=`<div class="title-line-1"><span class="customer-name">${c.name}</span>`;
 if(c.khataNo)th+=` <span class="customer-khata">[${c.khataNo}]</span>`;
 if(c.village)th+=` <span class="customer-village">(${c.village})</span>`;
 th+=`</div>`;
-if(c.phone)th+=`<div class="mobile-line"><i class="fas fa-phone"></i>${c.phone}</div>`;
+let formattedPhone = c.phone;
+if (c.phone && c.phone.length === 11) {
+    formattedPhone = `${c.phone.slice(0, 3)} ${c.phone.slice(3, 5)} ${c.phone.slice(5, 7)} ${c.phone.slice(7, 9)} ${c.phone.slice(9)}`;
+}
+if(c.phone)th+=`<div class="mobile-line"><i class="fas fa-phone" style="color:#000;"></i>${formattedPhone}</div>`;
 document.getElementById('reportTitle').innerHTML=th;
 const bt=c.type==='receive'?`পাবো ${formatNumber(c.amount)}`:`দেবো ${formatNumber(c.amount)}`;
 document.getElementById('reportBalance').innerText=bt;
@@ -2327,20 +2392,46 @@ else{ctx.forEach(tx=>{
     } else {
         paidColHtml=`<div class="mixed-stack"><span class="amount-paid">${formatNumber(regularPaid)}</span><span class="amount-ntpaid"><span class="nt-badge">nt</span>+${formatNumber(ntPaid)}</span></div>`;
     }
+    
     let ntEntriesHtml='';
     if(Array.isArray(tx.ntEntries) && tx.ntEntries.length>0){
         tx.ntEntries.forEach(e=>{
             const ed=new Date(e.date);
             const eds=toBnDigits(String(ed.getDate()).padStart(2,'0'))+'/'+toBnDigits(String(ed.getMonth()+1).padStart(2,'0'))+'/'+toBnDigits(String(ed.getFullYear()).slice(-2));
-            ntEntriesHtml+=`<div class="nt-entry-line"><span class="nt-date-full">${eds}</span><span class="nt-badge-mini">nt</span><span class="nt-amount">${formatNumberNoTaka(e.amount)}৳</span></div>`;
+            
+            // NT Paid এর নিজস্ব বিবরণ
+            const ntDescHtml = (e.desc && e.desc.trim() !== '') ? `<div class="report-desc" style="font-size:9px; font-weight:500; color:#8e44ad; margin-top:1px;">${e.desc}</div>` : '';
+            
+            ntEntriesHtml+=`<div class="nt-entry-line" style="flex-direction:column; align-items:stretch; gap:2px; margin-top:4px; padding:4px 6px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+                                    <div style="display:flex; align-items:center; gap:4px;">
+                                        <span class="nt-date-full">${eds}</span>
+                                        <span class="nt-badge-mini">nt</span>
+                                    </div>
+                                    <span class="nt-amount">${formatNumberNoTaka(e.amount)}৳</span>
+                                </div>
+                                ${ntDescHtml}
+                            </div>`;
         });
     }
+    
+    // মেইন লেনদেনের বিবরণ
+    const mainDescHtml = (tx.desc && tx.desc.trim() !== '') ? `<div class="report-desc" style="font-size:10px; color:#555; margin-top:2px; background:#f8f9fa; padding:1px 4px; border-radius:4px; display:inline-block;">${tx.desc}</div>` : '';
+
     const rowClass = completed ? 'report-row nt-locked' : 'report-row';
     const r=document.createElement('div');
     r.className = rowClass;
     r.dataset.txId=tx.id;
     if(completed) r.dataset.ntCompleted = 'true';
-    r.innerHTML=`<div class="report-col-details"><div class="report-datetime"><div class="report-date">${ds}</div><div class="report-time">${ts}</div></div>${tx.desc?`<div class="report-desc">${tx.desc}</div>`:''}${ntEntriesHtml}<div class="report-running-balance" style="color:${rc};">${rt}</div></div><div class="report-col-given">${ga?'<span class="amount-given">'+ga+'</span>':''}</div><div class="report-col-paid">${paidColHtml}</div>`;
+    
+    r.innerHTML=`<div class="report-col-details">
+                    <div class="report-datetime"><div class="report-date">${ds}</div><div class="report-time">${ts}</div></div>
+                    ${mainDescHtml}
+                    ${ntEntriesHtml}
+                    <div class="report-running-balance" style="color:${rc}; margin-top:4px;">${rt}</div>
+                 </div>
+                 <div class="report-col-given">${ga?'<span class="amount-given">'+ga+'</span>':''}</div>
+                 <div class="report-col-paid">${paidColHtml}</div>`;
     
     r.onclick = (function(txObj){
         return function(){
@@ -2390,7 +2481,95 @@ function setupLongPress(){
 
 function showTxActionModal(id){selectedTxId=id;document.getElementById('txActionModal').classList.add('active');}
 function closeTxActionModal(){document.getElementById('txActionModal').classList.remove('active');selectedTxId=null;}
-function startEditTx(){if(!selectedTxId)return;const tx=transactions.find(t=>t.id==selectedTxId);if(!tx)return;editingTxId=selectedTxId;selectedTxId=null;closeTxActionModal();editFromReport=document.getElementById('reportScreen').classList.contains('active');document.getElementById('reportScreen').classList.remove('active');document.getElementById('detailReceive').value=tx.given||'';document.getElementById('detailPay').value=tx.paid||'';document.getElementById('detailDesc').value=tx.desc||'';const d=new Date(tx.date);tempDay=d.getDate();tempMonth=d.getMonth();tempYear=d.getFullYear();finalSelectedDate=d;updateMainDateText();const b=document.getElementById('confirmBtn');b.innerText='আপডেট করুন';b.style.backgroundColor='var(--orange)';checkInputs();document.querySelector('.details-body').scrollTop=0;syncNetBadgeVisibility();}
+function startEditTx() {
+    if (!selectedTxId) return;
+    const tx = transactions.find(t => t.id == selectedTxId);
+    if (!tx) return;
+    editingTxId = selectedTxId;
+    selectedTxId = null;
+    closeTxActionModal();
+    editFromReport = document.getElementById('reportScreen').classList.contains('active');
+    document.getElementById('reportScreen').classList.remove('active');
+    
+    // সাধারণ নগদ আলাদা করে দেখানো (মোট paid থেকে ntPaid বাদ দিয়ে)
+    const regularPaid = (parseFloat(tx.paid) || 0) - (parseFloat(tx.ntPaid) || 0);
+    document.getElementById('detailReceive').value = tx.given || '';
+    document.getElementById('detailPay').value = regularPaid > 0 ? regularPaid : ''; 
+    document.getElementById('detailDesc').value = tx.desc || '';
+    
+    const d = new Date(tx.date);
+    tempDay = d.getDate(); tempMonth = d.getMonth(); tempYear = d.getFullYear();
+    finalSelectedDate = d;
+    updateMainDateText();
+    
+    const b = document.getElementById('confirmBtn');
+    b.innerText = 'আপডেট করুন';
+    b.style.backgroundColor = 'var(--orange)';
+    checkInputs();
+    document.querySelector('.details-body').scrollTop = 0;
+    syncNetBadgeVisibility();
+
+    // ডাইনামিক NT Paid ইনপুট তৈরি করুন
+    const ntContainer = document.getElementById('editNtPaidContainer');
+    const dynamicInputs = document.getElementById('dynamicNtInputs');
+    dynamicInputs.innerHTML = ''; // ক্লিয়ার করুন
+
+    if (tx.ntEntries && tx.ntEntries.length > 0) {
+        ntContainer.style.display = 'block';
+        tx.ntEntries.forEach((entry, index) => {
+            const entryDate = new Date(entry.date);
+            // লোকাল টাইমজোনে YYYY-MM-DD এবং DD/MM/YYYY ফরম্যাট তৈরি
+            const offset = entryDate.getTimezoneOffset();
+            const localDate = new Date(entryDate.getTime() - (offset*60*1000));
+            const dateStr = localDate.toISOString().split('T')[0]; // ক্যালেন্ডারের ভেতরের ভ্যালু
+            const displayDate = String(localDate.getDate()).padStart(2, '0') + '/' + String(localDate.getMonth() + 1).padStart(2, '0') + '/' + localDate.getFullYear(); // ইউজার যা দেখবে
+            
+            const row = document.createElement('div');
+            row.className = 'transaction-inputs';
+            row.style.alignItems = 'center';
+            row.style.flexDirection = 'column';
+            row.style.background = '#fafafa';
+            row.style.padding = '10px';
+            row.style.borderRadius = '12px';
+            row.style.border = '1px solid #eee';
+            row.style.gap = '8px';
+            
+            // ইনপুট বক্সে কাস্টম ডেট পিকার এবং বিবরণ (Description) যুক্ত করা হয়েছে
+            row.innerHTML = `
+                <div style="display: flex; gap: 10px; width: 100%;">
+                    <div class="input-box nt-mode" style="flex: 1.5; border-color: var(--purple);">
+                        <i class="fas fa-clock" style="color: var(--purple);"></i>
+                        <input type="number" class="edit-nt-amount" data-index="${index}" value="${entry.amount}" placeholder="NT Paid" step="0.01">
+                    </div>
+                    <div class="input-box" style="flex: 1; padding: 0 10px; border: 1px solid #ccc; border-radius: 12px; background: var(--white); position: relative; overflow: hidden;">
+                        <input type="text" readonly value="${displayDate}" class="edit-nt-date-display" style="font-size: 13px; padding: 12px 0; border: none; outline: none; width: 100%; background: transparent; color: var(--text-dark); pointer-events: none;">
+                        <i class="fas fa-chevron-down" style="position: absolute; right: 0; font-size: 12px; color: #999; pointer-events: none;"></i>
+                        <!-- অদৃশ্য ডেট ইনপুট, যা ক্লিক করলে ক্যালেন্ডার ওপেন হবে -->
+                        <input type="date" class="edit-nt-date" data-index="${index}" value="${dateStr}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;">
+                    </div>
+                </div>
+                <div class="input-box" style="width: 100%; padding: 8px 12px; border: 1px solid #ccc; border-radius: 10px; background: var(--white); display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-pen" style="color: var(--purple); font-size: 12px;"></i>
+                    <input type="text" class="edit-nt-desc" data-index="${index}" value="${entry.desc || ''}" placeholder="NT Paid এর বিবরণ লিখুন..." style="border: none; outline: none; width: 100%; font-size: 13px; background: transparent;">
+                </div>
+            `;
+            dynamicInputs.appendChild(row);
+
+            // ডেট চেঞ্জ হলে ডিসপ্লে টেক্সট আপডেট করার লজিক
+            const dateInput = row.querySelector('.edit-nt-date');
+            const displayInput = row.querySelector('.edit-nt-date-display');
+            
+            dateInput.addEventListener('change', function() {
+                if (this.value) {
+                    const parts = this.value.split('-');
+                    displayInput.value = parts[2] + '/' + parts[1] + '/' + parts[0];
+                }
+            });
+        });
+    } else {
+        ntContainer.style.display = 'none';
+    }
+}
 function confirmDeleteTx(){if(!selectedTxId)return;const di=transactions.findIndex(t=>t.id==selectedTxId);if(di===-1)return;const dtx=transactions[di],cid=dtx.customerId;fsDelTransaction(selectedTxId);const c=customers.find(x=>x.id===cid);if(c){let nb=0;transactions.filter(t=>t.customerId===cid&&t.id!=selectedTxId).forEach(t=>{nb+=(parseFloat(t.given)||0);nb-=(parseFloat(t.paid)||0);});c.amount=Math.abs(nb);c.type=nb>=0?'receive':'pay';c.updatedAt=Date.now();fsSetCustomer(c);}closeTxActionModal();if(cid)openReportScreen(cid);renderList();updateTotals();alert('লেনদেন ডিলিট হয়েছে!');}
 
 (function(){
