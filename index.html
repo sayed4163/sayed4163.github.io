@@ -1827,7 +1827,7 @@ document.getElementById('villagePickerModal').addEventListener('click',function(
 function openDetails(id){editingTxId=null;editFromReport=false;const btn=document.getElementById('confirmBtn');btn.innerText='নিশ্চিত';btn.style.backgroundColor='';const c=customers.find(x=>x.id===id);if(!c)return;selectedCustomerId=id;let th=`<div class="title-top"><span class="customer-name">${c.name}</span>`;if(c.khataNo)th+=` <span class="customer-khata">[${c.khataNo}]</span>`;if(c.village)th+=` <span class="customer-village">(${c.village})</span>`;th+=`</div>`;
 let formattedPhone = c.phone;
 if (c.phone && c.phone.length === 11) {
-    formattedPhone = `${c.phone.slice(0, 3)} ${c.phone.slice(3, 5)} ${c.phone.slice(5, 7)} ${c.phone.slice(7, 9)} ${c.phone.slice(9)}`;
+    formattedPhone = `${c.phone.slice(0, 5)} ${c.phone.slice(5, 7)} ${c.phone.slice(7, 9)} ${c.phone.slice(9)}`;
 }
 if(c.phone)th+=`<div class="mobile-line"><i class="fas fa-phone" style="color:#000;"></i>${formattedPhone}</div>`;
 document.getElementById('detailTitle').innerHTML=th;document.getElementById('detailBalance').innerText=formatNumber(c.amount);const lb=document.getElementById('balanceLabel');if(c.type==='receive'){document.getElementById('detailBalance').style.color='var(--red)';lb.innerText='পাবো';lb.className='balance-badge';}else{document.getElementById('detailBalance').style.color='var(--green)';lb.innerText='দেবো';lb.className='balance-badge green';}const ctx=transactions.filter(t=>t.customerId===id);let tt='এখনো লেনদেন হয়নি';if(ctx.length>0){ctx.sort((a,b)=>new Date(b.date)-new Date(a.date));tt=getRelativeTime(ctx[0].date);}else{tt='আজ';}const te=document.getElementById('detailTime');te.innerText=tt;te.classList.add('relative-time-text');
@@ -2341,7 +2341,7 @@ if(c.village)th+=` <span class="customer-village">(${c.village})</span>`;
 th+=`</div>`;
 let formattedPhone = c.phone;
 if (c.phone && c.phone.length === 11) {
-    formattedPhone = `${c.phone.slice(0, 3)} ${c.phone.slice(3, 5)} ${c.phone.slice(5, 7)} ${c.phone.slice(7, 9)} ${c.phone.slice(9)}`;
+    formattedPhone = `${c.phone.slice(0, 5)} ${c.phone.slice(5, 7)} ${c.phone.slice(7, 9)} ${c.phone.slice(9)}`;
 }
 if(c.phone)th+=`<div class="mobile-line"><i class="fas fa-phone" style="color:#000;"></i>${formattedPhone}</div>`;
 document.getElementById('reportTitle').innerHTML=th;
